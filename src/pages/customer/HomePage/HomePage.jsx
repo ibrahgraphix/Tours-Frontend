@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import styles from "./HomePage.module.css";
+import styles from "./homepage.module.css";
 
 // Import images properly from the assets folder
 import bannerImage from "../../../assets/banner.jpg";

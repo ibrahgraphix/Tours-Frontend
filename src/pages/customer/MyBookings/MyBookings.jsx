@@ -1,6 +1,6 @@
 // src/pages/customer/MyBookings.jsx
 import React, { useEffect, useState } from "react";
-import styles from "./MyBookings.module.css";
+import styles from "./mybookings.module.css";
 import axios from "axios";
 
 const MyBookings = () => {

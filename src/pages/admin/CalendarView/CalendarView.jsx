@@ -15,7 +15,7 @@ import enUS from "date-fns/locale/en-US";
 import { dateFnsLocalizer } from "react-big-calendar";
 import axios from "axios";
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import styles from "./CalendarView.module.css";
+import styles from "./calendarview.module.css";
 
 // Localizer setup
 const locales = { "en-US": enUS };

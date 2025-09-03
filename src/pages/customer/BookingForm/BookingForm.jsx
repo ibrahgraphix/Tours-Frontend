@@ -1,6 +1,6 @@
 // src/pages/booking/BookingForm.jsx
 import React, { useState, useEffect } from "react";
-import styles from "./BookingForm.module.css";
+import styles from "./bookingform.module.css";
 import axios from "axios";
 
 const BookingForm = ({ onBookingSuccess }) => {

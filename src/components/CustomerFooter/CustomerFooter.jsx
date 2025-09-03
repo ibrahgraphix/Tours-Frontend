@@ -1,6 +1,6 @@
 // src/components/CustomerFooter/CustomerFooter.jsx
 import React from "react";
-import styles from "./CustomerFooter.module.css";
+import styles from "./customerfooter.module.css";
 
 const CustomerFooter = () => {
   return (

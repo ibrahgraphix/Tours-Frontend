@@ -1,7 +1,7 @@
 // src/pages/customer/Tours/Tours.jsx
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import styles from "./Tours.module.css"; // new module specific to this page
+import styles from "./tours.module.css"; // new module specific to this page
 
 // images (reuse your assets)
 import serengetiImage from "../../../assets/serengeti.jpg";

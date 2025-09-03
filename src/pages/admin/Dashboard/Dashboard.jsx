@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../../API/setupAxios";
-import styles from "./Dashboard.module.css";
+import styles from "./dashboard.module.css";
 import { Bar, Line } from "react-chartjs-2";
 import {
   Chart as ChartJS,
