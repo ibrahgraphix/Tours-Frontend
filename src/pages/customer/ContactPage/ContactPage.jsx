@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import styles from "./ContactPage.module.css";
+import styles from "./contactpage.module.css";
 import { FaInstagram, FaEnvelope, FaLinkedin } from "react-icons/fa";
 
 const ContactPage = () => {
