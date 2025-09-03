@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./login.module.css";
 import { FaUniversity } from "react-icons/fa";
-import { loginUser } from "../../API/auth";
+import { loginUser } from "../../api/auth";
 import { LOGIN_ERROR_MESSAGES } from "../../constants/messeges";
 import { refreshAxiosAuth } from "../../api/setupaxios";
 

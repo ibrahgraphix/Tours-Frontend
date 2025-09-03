@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./login.module.css";
-import { signupUser } from "../../API/auth";
+import { signupUser } from "../../api/auth";
 import api from "../../api/setupaxios";
 import { SIGNUP_ERROR_MESSAGES } from "../../constants/messeges";
 
