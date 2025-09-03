@@ -1,6 +1,6 @@
 // src/API/auth.js
 // Uses the centralized axios instance (which sets headers via setupAxios)
-import api, { refreshAxiosAuth } from "./setupAxios";
+import api, { refreshAxiosAuth } from "./setupaxios";
 
 /**
  * loginUser - unchanged

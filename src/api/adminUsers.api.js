@@ -1,5 +1,5 @@
 // src/API/adminUsers.api.js
-import axios from "./setupAxios";
+import axios from "./setupaxios";
 
 /**
  * Helpers for Super Admin pages.
