@@ -1,0 +1,199 @@
+/* ContactPage.module.css
+   Uses theme variables set by ThemeProvider:
+   --color-bg, --color-surface, --color-primary, --color-text, --color-muted
+   --font-heading, --font-body, --header-height
+*/
+
+.contactContainer {
+  width: 100%;
+  min-height: calc(100vh - var(--header-height, 0px));
+  background: linear-gradient(
+    180deg,
+    var(--color-bg),
+    rgba(250, 250, 250, 0.98)
+  );
+  padding: 40px 20px;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 28px;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h2, 1.5rem);
+}
+
+/* Layout */
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1100px;
+  box-sizing: border-box;
+}
+
+/* Form and info panels */
+.formSection,
+.infoSection {
+  flex: 1 1 420px;
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 10px 30px rgba(9, 30, 20, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+/* Form styles */
+.contactForm label {
+  display: block;
+  margin: 10px 0 6px;
+  font-weight: 700;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.contactForm input,
+.contactForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  resize: none;
+  font-size: 15px;
+  margin-bottom: 8px;
+  background: #fff;
+  color: var(--color-text);
+  box-sizing: border-box;
+}
+
+.sendBtn {
+  margin-top: 12px;
+  padding: 12px 18px;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 0 8px 22px rgba(0, 155, 77, 0.12);
+}
+
+.sendBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 155, 77, 0.14);
+}
+
+/* Thank you block */
+.thankYou {
+  text-align: center;
+  padding: 28px;
+}
+
+.thankYou h2 {
+  margin-bottom: 8px;
+  color: var(--color-primary);
+}
+
+/* Info section content */
+.infoSection h3,
+.infoSection h4 {
+  color: var(--color-text);
+  margin-bottom: 12px;
+  font-family: var(--font-heading);
+}
+
+/* Make paragraph spacing a bit larger so items don't feel cramped */
+.infoSection p {
+  margin: 8px 0 12px; /* increased bottom margin */
+  font-size: 15px;
+  color: var(--color-muted);
+  font-weight: 400; /* default weight for info paragraphs */
+}
+
+/* Social links */
+.socials {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--color-text);
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.socialLink:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 155, 77, 0.06),
+    rgba(255, 204, 0, 0.04)
+  );
+  transform: translateY(-2px);
+}
+
+.socialIcon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.inlineIcon {
+  vertical-align: middle;
+  margin-right: 6px;
+  color: var(--color-primary);
+}
+
+/* Social text styling */
+.socialText {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Links (email etc.) */
+/* Make email link normal (not bold) and keep color consistent */
+.link {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 400; /* changed to normal weight */
+}
+
+.link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* Extra spacing specifically before the Follow Us heading to ensure visual separation */
+.infoSection h4 {
+  margin-top: 14px; /* adds space above Follow Us */
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .formSection,
+  .infoSection {
+    flex: 1 1 100%;
+  }
+}

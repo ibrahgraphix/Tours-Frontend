@@ -1,0 +1,112 @@
+:root {
+  --sidebar-width: 240px;
+}
+.sidebar {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  width: var(--sidebar-width, 240px);
+  height: calc(100vh - 64px);
+  background: var(--color-surface);
+  border-right: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  padding: 56px 8px 12px 8px;
+  transition: width 0.25s ease;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+.closed {
+  width: 72px;
+}
+
+.toggleButton {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1100;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+/* Slightly smaller button when sidebar is collapsed to fit */
+.closed .toggleButton {
+  padding: 6px;
+}
+
+/* Nav container starts below the toggle (padding-top used above) */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  margin-top: 0; /* nav is already positioned by padding-top */
+}
+
+/* Links */
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Icon color */
+.icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* Active link style */
+.activeLink {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 155, 77, 0.08),
+    rgba(255, 204, 0, 0.04)
+  );
+  border-left: 4px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Logout button */
+.logoutButton {
+  margin-top: auto;
+  background: transparent;
+  color: var(--color-text);
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Ensure text hides gracefully when collapsed */
+.closed .nav a {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.closed .nav a .icon {
+  margin: 0;
+}
+
+.closed .nav a span,
+.closed .logoutButton {
+  /* hide text labels in collapsed state */
+  display: none;
+}
