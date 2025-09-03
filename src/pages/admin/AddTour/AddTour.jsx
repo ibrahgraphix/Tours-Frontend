@@ -1,6 +1,6 @@
 // src/pages/admin/AddTour.jsx
 import React, { useState, useRef } from "react";
-import axios from "../../../API/setupAxios"; // uses your centralized axios (baseURL + X-User-Email)
+import axios from "../../../api/setupAxios"; // uses your centralized axios (baseURL + X-User-Email)
 import styles from "./addtour.module.css";
 
 const AddTour = () => {

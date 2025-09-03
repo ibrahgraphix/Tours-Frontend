@@ -1,6 +1,6 @@
 // src/pages/admin/MyTours.jsx
 import React, { useEffect, useState } from "react";
-import api from "../../../API/setupAxios"; // use centralized axios instance
+import api from "../../../api/setupAxios"; // use centralized axios instance
 import styles from "./mytours.module.css";
 
 const SUPABASE_URL =

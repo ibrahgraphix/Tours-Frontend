@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./login.module.css";
 import { signupUser } from "../../API/auth";
-import api from "../../API/setupAxios";
+import api from "../../api/setupAxios";
 import { SIGNUP_ERROR_MESSAGES } from "../../constants/messeges";
 
 const SignUp = () => {

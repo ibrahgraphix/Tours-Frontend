@@ -5,7 +5,7 @@ import {
   updateUserRole,
   deleteUserById,
   getCompanies,
-} from "../../../API/adminUsers.api.js";
+} from "../../../api/adminUsers.api.js";
 
 const AdminUsers = ({ currentUser: currentUserProp }) => {
   const stored = localStorage.getItem("user");

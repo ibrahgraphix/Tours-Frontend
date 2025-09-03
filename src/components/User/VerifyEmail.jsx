@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import styles from "./VerifyEmail.module.css";
-import { verifyEmail } from "../../API/auth";
+import { verifyEmail } from "../../api/auth";
 
 const VerifyEmail = () => {
   const navigate = useNavigate();
