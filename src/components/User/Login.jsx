@@ -5,7 +5,7 @@ import styles from "./login.module.css";
 import { FaUniversity } from "react-icons/fa";
 import { loginUser } from "../../API/auth";
 import { LOGIN_ERROR_MESSAGES } from "../../constants/messeges";
-import { refreshAxiosAuth } from "../../api/setupAxios";
+import { refreshAxiosAuth } from "../../api/setupaxios";
 
 const Login = () => {
   const [email, setEmail] = useState("");

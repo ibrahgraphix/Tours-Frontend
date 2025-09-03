@@ -1,6 +1,6 @@
 // src/pages/admin/BookingList.jsx
 import React, { useEffect, useState } from "react";
-import api from "../../../api/setupAxios";
+import api from "../../../api/setupaxios";
 import styles from "./bookinglist.module.css";
 
 const BookingList = () => {

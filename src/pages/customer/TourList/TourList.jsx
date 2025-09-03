@@ -1,7 +1,7 @@
 // src/pages/tours/TourList.jsx
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "../../../api/setupAxios";
+import axios from "../../../api/setupaxios";
 import styles from "./tourlist.module.css";
 
 /**

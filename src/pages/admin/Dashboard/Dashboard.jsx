@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "../../../api/setupAxios";
+import api from "../../../api/setupaxios";
 import styles from "./dashboard.module.css";
 import { Bar, Line } from "react-chartjs-2";
 import {

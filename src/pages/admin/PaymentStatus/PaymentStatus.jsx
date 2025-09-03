@@ -1,6 +1,6 @@
 // src/pages/admin/PaymentStatus.jsx
 import React, { useEffect, useState } from "react";
-import api from "../../../api/setupAxios";
+import api from "../../../api/setupaxios";
 import * as XLSX from "xlsx";
 import styles from "./paymentstatus.module.css";
 
