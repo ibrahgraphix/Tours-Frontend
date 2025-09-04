@@ -13,7 +13,8 @@ import {
 } from "date-fns";
 import enUS from "date-fns/locale/en-US";
 import { dateFnsLocalizer } from "react-big-calendar";
-import axios from "axios";
+// use centralized axios instance so baseURL/env handling works for dev & prod
+import api from "../../../api/setupaxios";
 import "react-big-calendar/lib/css/react-big-calendar.css";
 import styles from "./calendarview.module.css";
 
@@ -106,31 +107,50 @@ const CustomToolbar = ({ label, onNavigate, onView, view }) => (
   </div>
 );
 
-// Use the same auth header logic as MyTours.jsx
+// Build auth headers from various possible storage keys
 const authHeaders = () => {
   const headers = {};
-  const token = localStorage.getItem("token"); // same key your MyTours uses
-  const userEmail = localStorage.getItem("userEmail"); // fallback used elsewhere
+
+  // common token locations
+  const candidates = [
+    localStorage.getItem("access_token"),
+    localStorage.getItem("accessToken"),
+    localStorage.getItem("token"),
+    localStorage.getItem("authToken"),
+  ];
+
+  const token = candidates.find((t) => t && t !== "undefined" && t !== "null");
+
   if (token) headers["Authorization"] = `Bearer ${token}`;
+
+  // user email
+  const userEmail = localStorage.getItem("userEmail");
   if (userEmail) headers["X-User-Email"] = userEmail;
 
-  // also support the stored "user" object if your app stores token there
+  // also check stored "user" object for token/email/company info
   const userRaw = localStorage.getItem("user");
-  if (!token && userRaw) {
+  if (userRaw) {
     try {
       const user = JSON.parse(userRaw);
-      const t = user.token || user.accessToken || user.jwt || user.authToken;
-      if (t) headers["Authorization"] = `Bearer ${t}`;
-      else if (user.email && !headers["X-User-Email"])
+      if (!token) {
+        const t =
+          user?.access_token ||
+          user?.accessToken ||
+          user?.token ||
+          user?.jwt ||
+          user?.authToken ||
+          user?.tokenValue;
+        if (t) headers["Authorization"] = `Bearer ${t}`;
+      }
+      if (!headers["X-User-Email"] && user?.email)
         headers["X-User-Email"] = user.email;
-      if (user.company_id && !headers["X-Company-Id"])
-        headers["X-Company-Id"] = String(user.company_id);
-      if (user.companyId && !headers["X-Company-Id"])
-        headers["X-Company-Id"] = String(user.companyId);
+      if (!headers["X-Company-Id"] && (user?.company_id || user?.companyId))
+        headers["X-Company-Id"] = String(user.company_id ?? user.companyId);
     } catch (e) {
       // ignore parse error
     }
   }
+
   return headers;
 };
 
@@ -170,26 +190,40 @@ const CalendarView = () => {
     const fetchTours = async () => {
       try {
         const headers = authHeaders();
-        const res = await axios.get("/api/admin/my-tours", { headers });
-        // debug log to confirm server returns the expected tours:
+        // use centralized api instance - this respects VITE_API_URL or local fallback
+        const res = await api.get("/api/admin/my-tours", { headers });
+
+        // handle wrapped response shapes (res.data or res.data.data)
+        const raw = Array.isArray(res.data)
+          ? res.data
+          : Array.isArray(res.data?.data)
+          ? res.data.data
+          : res.data?.data ?? res.data;
+
         console.debug(
-          "Calendar: /api/admin/my-tours response length:",
-          Array.isArray(res.data) ? res.data.length : "not-array",
-          res.data
+          "[Calendar] fetched tours count:",
+          Array.isArray(raw) ? raw.length : "not-array",
+          raw
         );
 
-        if (res.status !== 200) {
-          console.warn("Unexpected status fetching tours:", res.status);
+        if (!Array.isArray(raw)) {
+          console.warn("[Calendar] Unexpected tours payload:", res.data);
           return;
         }
 
-        const tours = Array.isArray(res.data) ? res.data : [];
+        const tours = raw;
         const tMap = {};
         const tourEvents = [];
 
         for (const t of tours) {
           // parse date (accept multiple keys)
-          const rawDate = t.date ?? t.Date ?? t.datetime ?? t.date_time;
+          const rawDate =
+            t.date ??
+            t.Date ??
+            t.datetime ??
+            t.date_time ??
+            t.start_date ??
+            t.startDate;
           const parsed = isoToDateSafe(rawDate);
           if (!parsed) continue;
 
@@ -214,17 +248,17 @@ const CalendarView = () => {
         setTourMap(tMap);
         setEvents(tourEvents);
       } catch (err) {
-        if (err?.response?.status === 401 || err?.response?.status === 403) {
-          console.warn(
-            "Unauthorized fetching tours for calendar (missing/invalid auth)."
-          );
-          return;
-        }
-        console.error("Error loading tours:", err);
+        // helpful debug output
+        console.error(
+          "[Calendar] Error loading tours:",
+          err?.response?.status ?? err,
+          err?.response?.data ?? err
+        );
       }
     };
 
     fetchTours();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // run once
 
   const tourSet = useMemo(() => new Set(Object.keys(tourMap)), [tourMap]);

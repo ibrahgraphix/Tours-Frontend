@@ -121,19 +121,6 @@ export default function LandingPage() {
           <p>Adjustable itineraries to fit your pace and budget.</p>
         </div>
       </section>
-
-      {/* categories */}
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>Explore by Category</h2>
-        <div className={styles.categories}>
-          {CATEGORIES.map((c) => (
-            <div className={styles.category} key={c.id}>
-              <div className={styles.catLabel}>{c.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* featured tours */}
       <section className={styles.section}>
         <div className={styles.sectionHeader}>

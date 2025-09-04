@@ -1,5 +1,4 @@
-// src/pages/customer/Tours/Tours.jsx
-import React from "react";
+import React, { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./tours.module.css"; // new module specific to this page
 
@@ -129,14 +128,31 @@ const ALL_TOURS = [
   },
 ];
 
+const CATEGORIES = [
+  { id: "all", label: "All" },
+  { id: "adventure", label: "Adventure" },
+  { id: "beach", label: "Beach" },
+  { id: "wildlife", label: "Wildlife" },
+  { id: "culture", label: "Culture" },
+];
+
 export default function Tours() {
   const navigate = useNavigate();
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
   const goToLoginForBooking = () => {
     navigate("/login", { state: { from: "/book" } });
   };
 
   const goToHome = () => navigate("/");
+
+  // memoize visible tours for performance
+  const visibleTours = useMemo(() => {
+    if (!selectedCategory || selectedCategory === "all") return ALL_TOURS;
+    return ALL_TOURS.filter(
+      (t) => t.category.toLowerCase() === selectedCategory.toLowerCase()
+    );
+  }, [selectedCategory]);
 
   return (
     <div className={styles.page}>
@@ -164,25 +180,31 @@ export default function Tours() {
       </header>
 
       <main className={styles.content}>
-        <section className={styles.heroSection}>
-          <img
-            src={bannerImage}
-            alt="Tanzania banner"
-            className={styles.heroImg}
-          />
-          <div className={styles.heroText}>
-            <h1>All Tours</h1>
-            <p className={styles.heroSubtitle}>
-              Hand-picked adventures across Tanzania wildlife safaris, cultural
-              walks, beach escapes and mountain treks. Browse and find the
-              experience that calls to you.
-            </p>
+        {/* categories */}
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Explore by Category</h2>
+          <div className={styles.categories}>
+            {CATEGORIES.map((c) => {
+              const isActive = selectedCategory === c.id;
+              return (
+                <button
+                  key={c.id}
+                  className={`${styles.category} ${
+                    isActive ? styles.active : ""
+                  }`}
+                  onClick={() => setSelectedCategory(c.id)}
+                  aria-pressed={isActive}
+                >
+                  <span className={styles.catLabel}>{c.label}</span>
+                </button>
+              );
+            })}
           </div>
         </section>
 
         <section className={styles.toursSection}>
           <div className={styles.container}>
-            {ALL_TOURS.map((t, i) => {
+            {visibleTours.map((t, i) => {
               const isReversed = i % 2 === 1;
               return (
                 <article
