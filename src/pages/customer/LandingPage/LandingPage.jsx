@@ -181,8 +181,8 @@ export default function LandingPage() {
           <details>
             <summary>What payment methods do you accept?</summary>
             <p>
-              We accept major cards and bank transfers. All payments are
-              processed securely.
+              We accept major all payment methods. All payments are processed
+              securely.
             </p>
           </details>
         </div>
