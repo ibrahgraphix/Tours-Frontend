@@ -1,8 +1,4 @@
-/* login.module.css
-   Uses the theme CSS variables from ThemeProvider:
-   --color-bg, --color-surface, --color-primary, --color-secondary,
-   --color-text, --color-muted, --font-heading, --font-body, --header-height
-*/
+/* login.module.css (existing rules kept; additions for password eye) */
 
 /* Root page: full viewport, column layout so footer stays at bottom */
 .page {
@@ -106,6 +102,8 @@
   width: 100%;
   max-width: 420px;
   box-sizing: border-box;
+  /* ensure absolutely positioned children inside are visible */
+  overflow: visible;
 }
 
 /* Inputs */
@@ -121,15 +119,53 @@
   font-size: 0.95rem;
 }
 
+/* Add extra right padding so the eye icon doesn't overlap text */
 .input {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  padding-right: 3.2rem; /* increased space for the eye icon */
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 0.375rem;
   font-size: 1rem;
   background: #fff;
   color: var(--color-text);
   box-sizing: border-box;
+}
+
+/* password wrapper to position eye icon */
+.passwordWrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible; /* important so icon isn't clipped */
+}
+
+/* eye button */
+.eyeBtn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 1.05rem;
+  height: 36px;
+  width: 36px;
+  border-radius: 999px;
+  z-index: 5; /* above input */
+  line-height: 0;
+}
+
+/* slightly stronger hover state for visibility */
+.eyeBtn:hover {
+  color: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0.03);
 }
 
 /* Primary CTA */

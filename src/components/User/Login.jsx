@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./login.module.css";
-import { FaUniversity } from "react-icons/fa";
+import { FaUniversity, FaEye, FaEyeSlash } from "react-icons/fa";
 import { loginUser } from "../../api/auth";
 import { LOGIN_ERROR_MESSAGES } from "../../constants/messeges";
 import { refreshAxiosAuth } from "../../api/setupaxios";
@@ -10,6 +10,7 @@ import { refreshAxiosAuth } from "../../api/setupaxios";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -89,17 +90,29 @@ const Login = () => {
               required
             />
           </div>
+
           <div className={styles.inputGroup}>
             <label>Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter your password"
-              className={styles.input}
-              required
-            />
+            <div className={styles.passwordWrapper}>
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className={styles.input}
+                required
+              />
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className={styles.eyeBtn}
+                onClick={() => setShowPassword((s) => !s)}
+              >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
+            </div>
           </div>
+
           <button type="submit" className={styles.loginBtn}>
             Login
           </button>

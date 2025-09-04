@@ -5,12 +5,14 @@ import styles from "./login.module.css";
 import { signupUser } from "../../api/auth";
 import api from "../../api/setupaxios";
 import { SIGNUP_ERROR_MESSAGES } from "../../constants/messeges";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const SignUp = () => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [mobileNumber, setMobileNumber] = useState("");
 
   // company-related states
@@ -32,15 +34,12 @@ const SignUp = () => {
       setLoadingCompanies(true);
       setCompaniesError(null);
       try {
-        // <-- updated path to match Gin route in main.go
         const res = await api.get("/api/companies");
-        // server sends: { success: true, companies: [...] }
         const list = res?.data?.companies ?? res?.data ?? [];
         if (mounted) {
           setCompanies(Array.isArray(list) ? list : []);
         }
       } catch (err) {
-        // clearer error message for dev console
         console.error("Failed to load companies from /api/companies:", err);
         if (mounted) {
           setCompanies([]);
@@ -65,7 +64,6 @@ const SignUp = () => {
       setCompanyName("");
     } else {
       setCreatingCompany(false);
-      // if a numeric id selected we clear typed companyName
       if (selectedCompanyId !== "") {
         setCompanyName("");
       }
@@ -76,7 +74,6 @@ const SignUp = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      // determine whether to send company_id (selected) or company_name (typed)
       const companyIdToSend =
         selectedCompanyId && selectedCompanyId !== "create_new"
           ? parseInt(selectedCompanyId, 10)
@@ -86,9 +83,7 @@ const SignUp = () => {
           ? companyName.trim()
           : null;
 
-      // optional validation
       if (!companyIdToSend && !companyNameToSend) {
-        // if companies list exists and user didn't pick any, force pick
         if (!loadingCompanies && companies.length > 0) {
           alert(
             "Please select your company from the list, or choose 'My company is not listed'."
@@ -96,7 +91,6 @@ const SignUp = () => {
           setLoading(false);
           return;
         }
-        // allow signup without company if you want; here we prompt
         if (companies.length === 0 && !companyNameToSend) {
           alert("Please enter your company name (no company list available).");
           setLoading(false);
@@ -104,15 +98,14 @@ const SignUp = () => {
         }
       }
 
-      // call API: signupUser accepts companyName and companyId (both optional)
       const res = await signupUser(
         firstName,
         lastName,
         email,
         password,
         mobileNumber,
-        companyNameToSend, // company_name (string) or null
-        companyIdToSend // company_id (number) or null
+        companyNameToSend,
+        companyIdToSend
       );
 
       const statusOK = res?.status === 201 || res?.data?.success === true;
@@ -182,14 +175,26 @@ const SignUp = () => {
 
           <div className={styles.inputGroup}>
             <label>Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Create a password"
-              className={styles.input}
-              required
-            />
+            <div className={styles.passwordWrapper}>
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Create a password"
+                className={styles.input}
+                required
+                aria-label="Create password"
+              />
+              {/* show icon only when there is input (optional) */}
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className={styles.eyeBtn}
+                onClick={() => setShowPassword((s) => !s)}
+              >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
+            </div>
           </div>
 
           <div className={styles.inputGroup}>
@@ -208,7 +213,6 @@ const SignUp = () => {
           <div className={styles.inputGroup}>
             <label>Company</label>
 
-            {/* show loading / error / select */}
             {loadingCompanies ? (
               <div className={styles.small}>Loading companies…</div>
             ) : companiesError ? (
@@ -226,7 +230,6 @@ const SignUp = () => {
                 />
               </div>
             ) : companies.length === 0 ? (
-              // no companies yet in DB
               <input
                 type="text"
                 value={companyName}
