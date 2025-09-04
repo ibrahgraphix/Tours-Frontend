@@ -1,7 +1,35 @@
+// src/API/setupaxios.js
 import axios from "axios";
 
+/**
+ * Base URL selection logic:
+ * - If VITE_API_URL is set (recommended), use it.
+ * - Otherwise, if running on localhost, use http://localhost:3000 (your local Go backend).
+ * - Otherwise, fallback to the deployed Leapcell backend URL.
+ *
+ * This prevents the frontend from accidentally calling :5173 (vite) for API requests.
+ */
+const envUrl = import.meta.env.VITE_API_URL;
+
+const defaultLocal = "http://localhost:3000";
+const defaultProd =
+  "https://ours-ackend-ibrahgraphix6103-m769l8sr.leapcell.dev";
+
+let baseURL = envUrl || defaultProd;
+if (!envUrl && typeof window !== "undefined") {
+  const host = window.location.hostname;
+  if (host === "localhost" || host === "127.0.0.1") {
+    baseURL = defaultLocal;
+  }
+}
+
+// Helpful debug output (remove or comment out in production if you want)
+if (typeof window !== "undefined" && window.console && window.console.info) {
+  console.info("[setupaxios] API baseURL:", baseURL);
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL,
   withCredentials: true,
 });
 
