@@ -1,7 +1,8 @@
 // src/pages/customer/MyBookings.jsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import styles from "./mybookings.module.css";
-import axios from "axios";
+// use configured api instance (same baseURL logic as BookingForm)
+import api from "../../../api/setupaxios";
 
 const MyBookings = () => {
   const [bookings, setBookings] = useState([]);
@@ -10,18 +11,26 @@ const MyBookings = () => {
   const user = JSON.parse(localStorage.getItem("user") || "{}");
   const email = user?.email || "";
 
-  const fetchBookings = async () => {
-    if (!email) return;
+  const fetchBookings = useCallback(async () => {
+    if (!email) {
+      setBookings([]);
+      return;
+    }
     try {
-      const res = await axios.get(
-        `${import.meta.env.VITE_API_URL}/api/bookings/${email}`
-      );
+      const res = await api.get(`/api/bookings/${encodeURIComponent(email)}`);
 
       let dataArray = [];
       if (Array.isArray(res.data)) {
         dataArray = res.data;
       } else if (res.data.booking) {
         dataArray = [res.data.booking];
+      } else if (res.data.bookings) {
+        dataArray = res.data.bookings;
+      } else if (res.data.data && Array.isArray(res.data.data)) {
+        dataArray = res.data.data;
+      } else {
+        // fallback, attempt to use res.data directly if it's an array
+        if (Array.isArray(res.data)) dataArray = res.data;
       }
 
       const bookingsWithTourInfo = dataArray.map((bk) => ({
@@ -32,41 +41,70 @@ const MyBookings = () => {
 
       setBookings(bookingsWithTourInfo);
       setErrorMessage("");
-      localStorage.removeItem("refreshBookings");
+      // clear refresh flag (so other tabs know we've processed it)
+      try {
+        localStorage.removeItem("refreshBookings");
+      } catch (e) {}
     } catch (err) {
-      console.error(err);
-      setErrorMessage("");
+      console.error("fetchBookings error:", err);
+      setErrorMessage("Failed to load bookings.");
       setBookings([]);
     }
-  };
+  }, [email]);
 
   const cancelBooking = async (id) => {
     if (!window.confirm("Are you sure you want to cancel this booking?"))
       return;
     try {
-      await axios.patch(
-        `${import.meta.env.VITE_API_URL}/api/bookings/${id}/cancel`
-      );
+      await api.patch(`/api/bookings/${id}/cancel`);
+      // refresh after cancel
       fetchBookings();
     } catch (err) {
-      console.error(err);
+      console.error("cancelBooking error:", err);
       alert("Failed to cancel booking.");
     }
   };
 
   useEffect(() => {
+    // initial fetch
     fetchBookings();
 
-    const handleStorageChange = () => {
-      if (localStorage.getItem("refreshBookings") === "true") {
+    // handler for storage events (other tabs)
+    const handleStorageChange = (e) => {
+      if (e?.key === "refreshBookings" && e?.newValue === "true") {
         fetchBookings();
       }
     };
 
+    // custom event for same-tab updates
+    const handleCustomUpdate = () => {
+      // check localStorage flag if desired, but just fetch
+      fetchBookings();
+      try {
+        localStorage.removeItem("refreshBookings");
+      } catch (e) {}
+    };
+
     window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
+    window.addEventListener("bookingsUpdated", handleCustomUpdate);
+
+    // If another component in same tab set the flag (no storage event fired),
+    // check the flag once on mount and fetch if needed.
+    try {
+      if (localStorage.getItem("refreshBookings") === "true") {
+        fetchBookings();
+        localStorage.removeItem("refreshBookings");
+      }
+    } catch (e) {
+      // ignore
+    }
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("bookingsUpdated", handleCustomUpdate);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [email]);
+  }, [fetchBookings]);
 
   return (
     <div className={styles.background}>

@@ -1,15 +1,15 @@
 // src/pages/booking/BookingForm.jsx
 import React, { useState, useEffect } from "react";
 import styles from "./bookingform.module.css";
-import axios from "axios";
+// Use the configured axios instance instead of raw axios
+import api from "../../../api/setupaxios";
 
 const BookingForm = ({ onBookingSuccess }) => {
-  // Get selected tour from localStorage
   const selectedTour = JSON.parse(localStorage.getItem("selectedTour") || "{}");
 
   const [formData, setFormData] = useState({
     tour_id: selectedTour.id || 0,
-    company_id: selectedTour.company_id || 0, // <-- send company_id with booking
+    company_id: selectedTour.company_id || 0,
     full_name: "",
     email: "",
     number_of_people: 1,
@@ -38,7 +38,7 @@ const BookingForm = ({ onBookingSuccess }) => {
         name === "number_of_people" ||
         name === "tour_id" ||
         name === "company_id"
-          ? parseInt(value)
+          ? parseInt(value, 10)
           : value,
     }));
   };
@@ -46,15 +46,17 @@ const BookingForm = ({ onBookingSuccess }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      // POST booking JSON includes company_id now
-      await axios.post(
-        `${import.meta.env.VITE_API_URL}/api/bookings`,
-        formData
+      // Use the configured api instance — baseURL already set in setupaxios.js
+      const res = await api.post("/api/bookings", formData);
+
+      // If backend sends a message, show it; otherwise show generic success
+      const backendMsg = res?.data?.message ?? null;
+      setSuccessMessage(
+        backendMsg || "🎉 Booking confirmed! We'll contact you soon."
       );
-      setSuccessMessage("🎉 Booking confirmed! We'll contact you soon.");
       setErrorMessage("");
 
-      // Reset form (keep tour & company so user can rebook quickly if needed)
+      // Reset visible fields but keep tour/company for quick rebook
       setFormData({
         tour_id: selectedTour.id || 0,
         company_id: selectedTour.company_id || 0,
@@ -63,20 +65,40 @@ const BookingForm = ({ onBookingSuccess }) => {
         number_of_people: 1,
       });
 
-      // Notify parent to refresh bookings
+      // Notify parent component if provided (same-page refresh)
       if (onBookingSuccess) onBookingSuccess();
+
+      // ALSO notify other parts of the app:
+      // - set a localStorage flag (useful for multi-tab)
+      // - dispatch a custom event (useful for same-tab listeners)
+      try {
+        localStorage.setItem("refreshBookings", "true");
+        window.dispatchEvent(new Event("bookingsUpdated"));
+      } catch (e) {
+        // ignore storage errors (e.g., private mode)
+      }
     } catch (error) {
-      console.error("Booking error:", error);
-      // show backend message when available
-      if (error.response && error.response.data && error.response.data.error) {
-        const msg = error.response.data.error
-          ? typeof error.response.data.error === "string"
-            ? error.response.data.error
-            : error.response.data.error.message
-          : null;
-        setErrorMessage(msg || "Failed to book. Please try again.");
+      // Helpful debug output
+      console.error("Booking error (full):", error);
+      console.error(
+        "Booking error (response):",
+        error?.response?.status,
+        error?.response?.data
+      );
+
+      // Show user-friendly message (prefer backend-provided error if present)
+      if (error.response && error.response.data) {
+        const data = error.response.data;
+        const msg =
+          data.error ??
+          data.message ??
+          (typeof data === "string" ? data : null) ??
+          `Failed to book (status ${error.response.status}).`;
+        setErrorMessage(msg);
       } else {
-        setErrorMessage("Failed to book. Please try again.");
+        setErrorMessage(
+          error.message || "Failed to book. Please check your connection."
+        );
       }
       setSuccessMessage("");
     }
@@ -94,7 +116,7 @@ const BookingForm = ({ onBookingSuccess }) => {
               <input type="text" value={selectedTour.name || ""} readOnly />
             </label>
 
-            {/* Hidden inputs so formData contains tour_id and company_id */}
+            {/* Hidden inputs are kept for form semantics, but the actual submit uses formData */}
             <input type="hidden" name="tour_id" value={formData.tour_id} />
             <input
               type="hidden"
