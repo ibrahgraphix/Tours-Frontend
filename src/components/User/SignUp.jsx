@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./login.module.css";
-import { signupUser } from "../../api/auth";
 import api from "../../api/setupaxios";
 import { SIGNUP_ERROR_MESSAGES } from "../../constants/messeges";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
@@ -57,7 +56,6 @@ const SignUp = () => {
     };
   }, []);
 
-  // when user picks "create_new" option, show text input
   useEffect(() => {
     if (selectedCompanyId === "create_new") {
       setCreatingCompany(true);
@@ -98,15 +96,18 @@ const SignUp = () => {
         }
       }
 
-      const res = await signupUser(
-        firstName,
-        lastName,
+      // Build payload expected by backend
+      const payload = {
+        first_name: firstName,
+        last_name: lastName,
         email,
         password,
-        mobileNumber,
-        companyNameToSend,
-        companyIdToSend
-      );
+        mobile_number: mobileNumber,
+        company_id: companyIdToSend,
+        company_name: companyNameToSend,
+      };
+
+      const res = await api.post("/api/signup", payload);
 
       const statusOK = res?.status === 201 || res?.data?.success === true;
       if (statusOK) {
@@ -137,6 +138,7 @@ const SignUp = () => {
 
       <div className={styles.container}>
         <form onSubmit={handleSubmit} className={styles.form}>
+          {/* first/last name, email, password, mobile number, company selection (unchanged) */}
           <div className={styles.inputGroup}>
             <label>First Name</label>
             <input
@@ -185,7 +187,6 @@ const SignUp = () => {
                 required
                 aria-label="Create password"
               />
-              {/* show icon only when there is input (optional) */}
               <button
                 type="button"
                 aria-label={showPassword ? "Hide password" : "Show password"}
@@ -209,7 +210,7 @@ const SignUp = () => {
             />
           </div>
 
-          {/* Company selection */}
+          {/* Company selection UI (unchanged) */}
           <div className={styles.inputGroup}>
             <label>Company</label>
 

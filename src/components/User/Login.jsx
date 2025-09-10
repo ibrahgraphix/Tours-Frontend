@@ -2,10 +2,9 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./login.module.css";
-import { FaUniversity, FaEye, FaEyeSlash } from "react-icons/fa";
-import { loginUser } from "../../api/auth";
+import api, { refreshAxiosAuth } from "../../api/setupaxios";
 import { LOGIN_ERROR_MESSAGES } from "../../constants/messeges";
-import { refreshAxiosAuth } from "../../api/setupaxios";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -17,9 +16,9 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      const res = await loginUser(email, password);
-      // res is an axios response. Backend returns body like:
-      // { success: true, message: "...", data: { user: {...}, access_token: "..." } }
+      // Call the API under /api/login explicitly (api has baseURL)
+      const res = await api.post("/api/login", { email, password });
+
       const body = res?.data ?? {};
       const data = body?.data ?? body;
       const userObj = data?.user ?? body?.user ?? body;
@@ -75,9 +74,7 @@ const Login = () => {
         <h1>Login</h1>
       </header>
       <div className={styles.container}>
-        <div className={styles.logo}>
-          <FaUniversity className={styles.icon} />
-        </div>
+        <div className={styles.logo}></div>
         <form onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.inputGroup}>
             <label>Email Address</label>
