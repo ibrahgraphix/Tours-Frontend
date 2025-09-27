@@ -25,7 +25,7 @@ const AdminHeader = () => {
   return (
     <header className={styles.header}>
       <div className={styles.left}>
-        <div className={styles.brand}>TourConnect</div>
+        <div className={styles.brand}>ToursConnect</div>
       </div>
 
       <div className={styles.right}>

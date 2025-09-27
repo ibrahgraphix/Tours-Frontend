@@ -1,4 +1,3 @@
-// src/pages/tours/TourList.jsx
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "../../../api/setupaxios";
@@ -17,11 +16,6 @@ const SUPABASE_PUBLIC_BASE = `${SUPABASE_URL.replace(
   ""
 )}/storage/v1/object/public/${SUPABASE_BUCKET}/`;
 
-/**
- * buildImageUrl(raw)
- * - raw might already be an absolute URL (signed or public) -> return as-is
- * - raw might be a filename saved in DB -> return public object URL (encoded)
- */
 function buildImageUrl(raw) {
   if (!raw) return null;
 
@@ -118,16 +112,25 @@ const TourList = () => {
                   />
                 )}
                 <div className={styles.info}>
-                  <h2>{tour.name}</h2>
+                  <h2 className={styles.title}>{tour.name}</h2>
                   <p className={styles.description}>{tour.description}</p>
-                  <p className={styles.date}>
-                    📅 {new Date(tour.date).toLocaleDateString()}{" "}
-                    {new Date(tour.date).toLocaleTimeString([], {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                  </p>
-                  <p className={styles.price}>💲 {tour.price}</p>
+
+                  <div className={styles.meta}>
+                    <p className={styles.date}>
+                      📅{" "}
+                      {tour.date
+                        ? new Date(tour.date).toLocaleDateString()
+                        : "-"}{" "}
+                      {tour.date
+                        ? new Date(tour.date).toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })
+                        : ""}
+                    </p>
+                    <p className={styles.price}>💲 {tour.price}</p>
+                  </div>
+
                   <button
                     className={styles.bookBtn}
                     onClick={() => handleBookNow(tour)}

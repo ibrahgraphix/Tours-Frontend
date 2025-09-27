@@ -1,28 +1,32 @@
+/* src/pages/admin/calendarview.module.css */
+
 .container {
-  max-width: 90%;
-  margin: 30px auto;
-  padding: 20px;
+  max-width: 96%;
+  margin: 20px auto;
+  padding: 14px;
   background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
 }
 
 .title {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
   text-align: center;
   margin-bottom: 12px;
   color: #2a2e45;
 }
 
-/* Custom toolbar */
+/* toolbar */
 .customToolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 8px 12px;
+  gap: 10px;
+  padding: 8px 6px;
   margin-bottom: 8px;
+  flex-wrap: wrap;
 }
 
 .leftGroup,
@@ -30,14 +34,18 @@
   display: flex;
   gap: 8px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .centerLabel {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
   color: #2a2e45;
+  text-align: center;
+  flex: 1 1 auto;
 }
 
+/* buttons */
 .navBtn {
   padding: 6px 10px;
   background: #eef3ff;
@@ -45,15 +53,11 @@
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
-  color: rgb(2, 63, 10);
-  transition: background 0.15s ease, transform 0.05s ease;
+  color: #113;
 }
-
 .navBtn:hover {
-  background: #6d79bf;
-  transform: translateY(-1px);
+  background: #d6e7ff;
 }
-
 .activeViewBtn {
   background: #2a2e45;
   color: white;
@@ -64,11 +68,11 @@
 .legend {
   display: flex;
   justify-content: center;
-  gap: 20px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 8px;
   align-items: center;
+  flex-wrap: wrap;
 }
-
 .legendItem {
   display: flex;
   align-items: center;
@@ -76,12 +80,10 @@
   font-size: 14px;
   color: #444;
 }
-
 .legendSwatch {
-  width: 18px;
-  height: 12px;
+  width: 16px;
+  height: 10px;
   border-radius: 3px;
-  display: inline-block;
 }
 
 /* date header */
@@ -93,59 +95,59 @@
   box-sizing: border-box;
   height: 20px;
 }
-
 .dateLabel {
   font-size: 12px;
   color: #333;
   padding-left: 4px;
 }
-
 .badge {
-  min-width: 20px;
-  height: 20px;
-  line-height: 20px;
-  font-size: 12px;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  font-size: 11px;
   color: #fff;
   background-color: #4e89ff;
   border-radius: 999px;
   text-align: center;
   padding: 0 6px;
   font-weight: 700;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-}
-
-/* tooltip */
-.rbc-month-view .rbc-date-cell[title] {
-  cursor: help;
 }
 
 /* event readability */
 .rbc-event,
 .rbc-event-label {
-  color: #0de759;
+  color: #0d7a3f;
   font-weight: 600;
 }
 
-/* responsive */
-@media (max-width: 720px) {
-  .container {
-    padding: 12px;
-  }
-  .title {
-    font-size: 20px;
-  }
-  .badge {
-    min-width: 18px;
-    height: 18px;
-    line-height: 18px;
-    font-size: 11px;
-  }
+/* responsive adjustments */
+@media (max-width: 900px) {
   .customToolbar {
     gap: 6px;
     padding: 6px;
   }
+  .centerLabel {
+    font-size: 14px;
+  }
   .navBtn {
     padding: 6px 8px;
     font-size: 13px;
+  }
+}
+
+/* smaller screens: keep calendar height reasonable */
+@media (max-width: 720px) {
+  .container {
+    padding: 10px;
+  }
+  /* the Calendar component inline style sets height:600 — outer wrapper will scroll */
+  .rbc-calendar {
+    font-size: 13px;
+  }
+  .badge {
+    min-width: 16px;
+    height: 16px;
+    line-height: 16px;
+    font-size: 10px;
   }
 }

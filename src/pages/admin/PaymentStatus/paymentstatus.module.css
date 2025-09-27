@@ -1,17 +1,21 @@
+/* src/pages/admin/paymentstatus.module.css */
+
 .container {
   background: #fff;
-  padding: 25px;
+  padding: 20px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  margin: 20px auto;
+  margin: 12px auto;
   max-width: 1200px;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  overflow-x: auto;
+  overflow-x: auto; /* allow table horizontal scroll for small screens */
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
 }
 
 .heading {
-  font-size: 1.8rem;
-  margin-bottom: 20px;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
   color: #333;
   font-weight: 600;
   text-align: left;
@@ -19,35 +23,34 @@
 
 .filters {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 15px;
-  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
   align-items: center;
   justify-content: flex-start;
-  overflow-x: auto;
 }
 
 .filters select,
 .filters input {
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 6px;
   border: 1px solid #ccc;
   font-size: 14px;
 }
 
 .filters button {
-  padding: 8px 16px;
+  padding: 8px 12px;
   border: none;
   background-color: #007bff;
   color: #fff;
   font-weight: 500;
   border-radius: 6px;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
 
-.filters button:hover {
-  background-color: #0056b3;
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
 }
 
 .table {
@@ -59,172 +62,99 @@
 
 .table th,
 .table td {
-  border: 1px solid #e0e0e0;
-  padding: 12px 15px;
+  border: 1px solid #e8e8e8;
+  padding: 10px 12px;
   text-align: left;
 }
 
 .table th {
-  background-color: #f8f9fa;
-  font-weight: 600;
-  color: #333;
+  background-color: #f7f8fb;
+  font-weight: 700;
 }
 
 .table tr:nth-child(even) {
-  background-color: #f9f9f9;
+  background-color: #fbfcff;
 }
 
 .table tr:hover {
-  background-color: #f1f1f1;
+  background-color: #f3f5ff;
 }
 
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.saveBtn,
+.verifyBtn,
+.deleteBtn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* specific colors */
+.saveBtn {
+  background-color: #4caf50;
+  color: #fff;
+}
 .deleteBtn {
   background-color: #dc3545;
   color: #fff;
-  margin-left: 5px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  transition: background 0.2s ease;
-}
-
-.deleteBtn:hover {
-  background-color: #c82333;
-}
-
-.loading,
-/* Alert styles for PaymentStatus (only alert-related rules) */
-
-.error {
-  padding: 12px 16px;
-  margin: 12px 0;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 14px;
-  color: #7a1420;
-  background: linear-gradient(180deg, #fff5f6 0%, #fde8e9 100%);
-  border: 1px solid #f5bfc3;
-  box-shadow: 0 6px 18px rgba(132, 32, 41, 0.06);
-}
-
-.error::before {
-  content: "!";
-  display: inline-block;
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 1;
-  color: #7a1420;
-  width: 20px;
-  text-align: center;
-}
-
-.success {
-  padding: 12px 16px;
-  margin: 12px 0;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 14px;
-  color: #0f5132;
-  background: linear-gradient(180deg, #f6fff3 0%, #e9fff0 100%);
-  border: 1px solid #c7efd2;
-  box-shadow: 0 6px 18px rgba(11, 79, 50, 0.06);
-}
-
-.success::before {
-  content: "✔";
-  display: inline-block;
-  font-weight: 700;
-  font-size: 14px;
-  width: 20px;
-  text-align: center;
-  color: #0f5132;
-}
-
-.noData {
-  text-align: center;
-  padding: 20px 0;
-  color: #666;
-}
-
-.actionsCell {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.table input[type="number"],
-.table input[type="text"] {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 4px 6px;
-  font-size: 0.9rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-
-.saveBtn {
-  background-color: #4caf50;
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: background-color 0.2s ease;
-}
-
-.saveBtn:hover {
-  background-color: #45a049;
-}
-
-.saveBtn:disabled {
-  background-color: #a5d6a7;
-  cursor: not-allowed;
-}
-
-.table td:nth-child(4),
-.table th:nth-child(4) {
-  width: 80px;
-}
-
-.table td:nth-child(5),
-.table th:nth-child(5) {
-  width: 100px;
-}
-
-/* Reduced Action column width */
-.table td:nth-child(8),
-.table th:nth-child(8) {
-  white-space: nowrap;
-  width: 120px; /* reduced from default to make narrower */
 }
 .verifyBtn {
-  background-color: #4caf50; /* green */
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: background-color 0.3s ease;
-  /* match spacing to Save/Delete button spacing */
-  margin-left: 5px;
+  background-color: #28a745;
+  color: #fff;
 }
 
-.verifyBtn:hover {
-  background-color: #45a049;
-}
-
+.saveBtn:disabled,
 .verifyBtn:disabled {
-  background-color: #a5d6a7; /* lighter green when disabled */
+  opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* small screens: stack filters and buttons comfortabley */
+@media (max-width: 900px) {
+  .filters {
+    gap: 8px;
+  }
+  .filters select,
+  .filters input {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .table th,
+  .table td {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .heading {
+    font-size: 1.25rem;
+  }
+}
+
+/* very small screens: tighten widths */
+@media (max-width: 480px) {
+  .container {
+    padding: 12px;
+  }
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filters button {
+    width: 100%;
+  }
+  .table {
+    min-width: 680px; /* allow horizontal scroll */
+  }
+  .saveBtn,
+  .deleteBtn,
+  .verifyBtn {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
 }

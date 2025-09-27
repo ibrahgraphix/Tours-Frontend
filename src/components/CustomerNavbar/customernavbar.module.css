@@ -42,6 +42,7 @@
   align-items: center;
   margin: 0;
   padding: 0;
+  flex-wrap: nowrap; /* prevent wrapping */
 }
 
 /* link styles */
@@ -51,6 +52,7 @@
   font-weight: 600;
   padding: 6px 8px;
   border-radius: 6px;
+  white-space: nowrap; /* prevent link text wrapping */
 }
 
 .navLinks li {
@@ -74,6 +76,7 @@
   cursor: pointer;
   padding: 6px 8px;
   border-radius: 6px;
+  white-space: nowrap; /* prevent wrapping */
 }
 
 /* hamburger (mobile) */
@@ -130,6 +133,7 @@
     opacity: 0;
     pointer-events: none;
     transition: transform 0.18s ease, opacity 0.18s ease;
+    flex-wrap: nowrap;
   }
 
   .navLinks.mobileOpen {
@@ -145,5 +149,6 @@
     display: inline-block;
     padding: 10px 12px;
     text-align: left;
+    white-space: nowrap;
   }
 }

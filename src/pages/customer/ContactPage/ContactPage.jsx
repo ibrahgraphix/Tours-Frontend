@@ -90,7 +90,7 @@ const ContactPage = () => {
           <h4>Follow Us</h4>
           <div className={styles.socials}>
             <a
-              href="https://instagram.com/tanzaia_apps_solutions"
+              href="https://instagram.com/tanzania_apps_solutions"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"

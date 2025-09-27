@@ -23,7 +23,7 @@ const CustomerNavbar = () => {
   return (
     <nav className={styles.navbar}>
       <div className={styles.brandWrap}>
-        <div className={styles.logo}>TourConnect</div>
+        <div className={styles.logo}>ToursConnect</div>
 
         {/* Mobile Hamburger Menu */}
         <button

@@ -58,7 +58,7 @@ export default function LandingPage() {
       {/* top header */}
       <header className={styles.header}>
         <div className={styles.brand} onClick={() => navigate("/")}>
-          <div className={styles.logoText}>TourConnect</div>
+          <div className={styles.logoText}>ToursConnect</div>
         </div>
 
         <nav className={styles.nav}>
@@ -188,7 +188,7 @@ export default function LandingPage() {
         </div>
       </section>
       <footer className={styles.footer}>
-        <div>© {new Date().getFullYear()} TourConnect</div>
+        <div>© {new Date().getFullYear()} ToursConnect</div>
       </footer>
     </div>
   );
