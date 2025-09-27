@@ -1,24 +1,39 @@
 /* CustomerNavbar.module.css */
+:root {
+  --nav-height: 64px;
+}
+
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 20px;
+  padding: 10px 18px;
   background: var(--color-surface);
   border-bottom: 1px solid rgba(0, 0, 0, 0.03);
   position: sticky;
   top: 0;
   z-index: 900;
+  box-sizing: border-box;
+  height: var(--nav-height);
 }
 
+/* brand area (logo + hamburger for mobile) */
+.brandWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* logo */
 .logo {
-  font-family: var(--font-heading);
+  font-family: var(--font-heading, "Segoe UI");
   font-weight: 700;
   color: var(--color-primary);
   font-size: 1.1rem;
 }
 
+/* nav links (desktop) */
 .navLinks {
   list-style: none;
   display: flex;
@@ -28,22 +43,106 @@
   padding: 0;
 }
 
+/* link styles */
 .navLinks a {
   text-decoration: none;
   color: var(--color-text);
   font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 6px;
 }
 
+.navLinks li {
+  display: flex;
+  align-items: center;
+}
+
+/* active link style */
 .active {
   color: var(--color-primary);
   border-bottom: 2px solid var(--color-primary);
-  padding-bottom: 6px;
+  padding-bottom: 4px;
 }
 
+/* logout button */
 .logoutBtn {
   background: transparent;
   border: none;
   color: var(--color-text);
   font-weight: 600;
   cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* hamburger (mobile) */
+.hamburger {
+  display: none;
+  width: 38px;
+  height: 38px;
+  background: transparent;
+  border: none;
+  padding: 6px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.hamburger span {
+  display: block;
+  height: 2px;
+  width: 18px;
+  background: var(--color-text);
+  margin: 3px 0;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.hamburger.open span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* MOBILE: collapse links into vertical menu */
+@media (max-width: 880px) {
+  .hamburger {
+    display: inline-flex;
+  }
+
+  .navLinks {
+    position: absolute;
+    top: calc(var(--nav-height));
+    right: 12px;
+    background: var(--color-surface);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(9, 30, 20, 0.06);
+    padding: 12px;
+    flex-direction: column;
+    gap: 8px;
+    width: calc(100% - 40px);
+    max-width: 360px;
+    transform-origin: top right;
+    transform: scaleY(0);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .navLinks.mobileOpen {
+    transform: scaleY(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* make links full-width inside mobile menu */
+  .navLinks a,
+  .logoutBtn {
+    width: 100%;
+    display: inline-block;
+    padding: 10px 12px;
+    text-align: left;
+  }
 }

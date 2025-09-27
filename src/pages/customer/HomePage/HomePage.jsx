@@ -2,7 +2,6 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./homepage.module.css";
 
-// Import images properly from the assets folder
 import bannerImage from "../../../assets/banner.jpg";
 import serengetiImage from "../../../assets/serengeti.jpg";
 import kilimanjaroImage from "../../../assets/kilimanjaro.jpg";
@@ -12,15 +11,16 @@ const HomePage = () => {
   const navigate = useNavigate();
 
   const handleBookNow = () => {
-    navigate("/tours"); // ✅ Directs to the Tours Page
+    navigate("/tours");
   };
 
   return (
     <div className={styles.home}>
-      {/* Banner Section */}
       <div
         className={styles.banner}
         style={{ backgroundImage: `url(${bannerImage})` }}
+        role="img"
+        aria-label="Scenic banner"
       >
         <div className={styles.overlay}>
           <h1 className={styles.title}>Explore Tanzania’s Best Tours</h1>
@@ -33,7 +33,6 @@ const HomePage = () => {
         </div>
       </div>
 
-      {/* Top Destinations */}
       <section className={styles.section}>
         <h2>Top Destinations</h2>
         <div className={styles.cards}>
@@ -55,7 +54,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Why Choose Us */}
       <section className={styles.section}>
         <h2>Why Choose Us</h2>
         <ul className={styles.bullets}>

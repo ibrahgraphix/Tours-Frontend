@@ -14,7 +14,6 @@ import AdminLayout from "./layouts/AdminLayout";
 import LandingPage from "./pages/customer/LandingPage/LandingPage";
 import HomePage from "./pages/customer/HomePage/HomePage";
 import BookingForm from "./pages/customer/BookingForm/BookingForm";
-import PaymentPage from "./pages/customer/PaymentPage/PaymentPage";
 import ContactPage from "./pages/customer/ContactPage/ContactPage";
 import TourList from "./pages/customer/TourList/TourList"; // dynamic page (API)
 import MyBookings from "./pages/customer/MyBookings/MyBookings";
@@ -56,7 +55,6 @@ const AppRoutes = () => (
         <Route path="/bookings" element={<MyBookings />} />
         <Route path="/tours" element={<TourList />} />{" "}
         {/* dynamic API-driven list */}
-        <Route path="/payment" element={<PaymentPage />} />
         <Route path="/contact" element={<ContactPage />} />
       </Route>
 

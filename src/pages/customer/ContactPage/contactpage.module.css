@@ -1,12 +1,7 @@
-/* ContactPage.module.css
-   Uses theme variables set by ThemeProvider:
-   --color-bg, --color-surface, --color-primary, --color-text, --color-muted
-   --font-heading, --font-body, --header-height
-*/
-
+/* contactpage.module.css - minor responsive adjustments */
 .contactContainer {
   width: 100%;
-  min-height: calc(100vh - var(--header-height, 0px));
+  min-height: calc(100vh - var(--header-height, 64px));
   background: linear-gradient(
     180deg,
     var(--color-bg),
@@ -114,10 +109,10 @@
 
 /* Make paragraph spacing a bit larger so items don't feel cramped */
 .infoSection p {
-  margin: 8px 0 12px; /* increased bottom margin */
+  margin: 8px 0 12px;
   font-size: 15px;
   color: var(--color-muted);
-  font-weight: 400; /* default weight for info paragraphs */
+  font-weight: 400;
 }
 
 /* Social links */
@@ -161,28 +156,20 @@
   color: var(--color-primary);
 }
 
-/* Social text styling */
 .socialText {
   font-weight: 700;
   color: var(--color-text);
 }
 
-/* Links (email etc.) */
-/* Make email link normal (not bold) and keep color consistent */
 .link {
   color: var(--color-text);
   text-decoration: none;
-  font-weight: 400; /* changed to normal weight */
+  font-weight: 400;
 }
 
 .link:hover {
   color: var(--color-primary);
   text-decoration: underline;
-}
-
-/* Extra spacing specifically before the Follow Us heading to ensure visual separation */
-.infoSection h4 {
-  margin-top: 14px; /* adds space above Follow Us */
 }
 
 /* Responsive */
@@ -195,5 +182,9 @@
   .formSection,
   .infoSection {
     flex: 1 1 100%;
+  }
+
+  .contactContainer {
+    padding: 24px 14px;
   }
 }

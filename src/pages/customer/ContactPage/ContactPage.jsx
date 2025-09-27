@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import styles from "./contactpage.module.css";
-import { FaInstagram, FaEnvelope, FaLinkedin } from "react-icons/fa";
+import { FaInstagram, FaEnvelope } from "react-icons/fa";
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({
@@ -16,8 +16,8 @@ const ContactPage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // TODO: send formData to your backend or email service
-    setSubmitted(true); // Simulate success for now
+    // TODO: send formData to backend
+    setSubmitted(true);
   };
 
   return (
@@ -25,7 +25,6 @@ const ContactPage = () => {
       <h1 className={styles.title}>System Problems Contact</h1>
 
       <div className={styles.wrapper}>
-        {/* Contact Form */}
         <div className={styles.formSection}>
           {!submitted ? (
             <form onSubmit={handleSubmit} className={styles.contactForm}>
@@ -71,7 +70,6 @@ const ContactPage = () => {
           )}
         </div>
 
-        {/* Company Info */}
         <aside
           className={styles.infoSection}
           aria-label="Company contact information"
@@ -81,15 +79,18 @@ const ContactPage = () => {
           <p>📞 +255 626 178 632</p>
           <p>
             <FaEnvelope className={styles.inlineIcon} />{" "}
-            <a href="mailto:ishelukindo4@gmail.com" className={styles.link}>
-              ishelukindo4@gmail.com
+            <a
+              href="mailto:tanzaniaappssolutions@gmail.com"
+              className={styles.link}
+            >
+              tanzaniaappssolutions@gmail.com
             </a>
           </p>
 
           <h4>Follow Us</h4>
           <div className={styles.socials}>
             <a
-              href="https://instagram.com/ibrahshelukindo"
+              href="https://instagram.com/tanzaia_apps_solutions"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -100,7 +101,7 @@ const ContactPage = () => {
             </a>
 
             <a
-              href="mailto:ishelukindo4@gmail.com"
+              href="mailto:tanzaniaappssolutions@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Email"
@@ -108,17 +109,6 @@ const ContactPage = () => {
             >
               <FaEnvelope className={styles.socialIcon} />
               <span className={styles.socialText}>Email</span>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/ibrahim-shelukindo-a8a496225/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className={styles.socialLink}
-            >
-              <FaLinkedin className={styles.socialIcon} />
-              <span className={styles.socialText}>LinkedIn</span>
             </a>
           </div>
         </aside>

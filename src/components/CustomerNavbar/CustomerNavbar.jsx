@@ -1,20 +1,48 @@
-// src/components/CustomerNavbar/CustomerNavbar.jsx
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import styles from "./customernavbar.module.css";
 
 const CustomerNavbar = () => {
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleLogout = () => {
-    localStorage.removeItem("user"); // Clear the user data
-    navigate("/login"); // Redirect to login page
+  useEffect(() => {
+    // close mobile menu on navigation (simple approach)
+    const closeOnRouteChange = () => setMenuOpen(false);
+    window.addEventListener("popstate", closeOnRouteChange);
+    return () => window.removeEventListener("popstate", closeOnRouteChange);
+  }, []);
+
+  const handleLogout = (e) => {
+    e.preventDefault();
+    localStorage.removeItem("user");
+    localStorage.removeItem("access_token");
+    // navigate to explicit login route
+    navigate("/login");
   };
 
   return (
     <nav className={styles.navbar}>
-      <div className={styles.logo}>TourConnect</div>
-      <ul className={styles.navLinks}>
+      <div className={styles.brandWrap}>
+        <div className={styles.logo}>TourConnect</div>
+
+        {/* mobile hamburger */}
+        <button
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          className={`${styles.hamburger} ${menuOpen ? styles.open : ""}`}
+          onClick={() => setMenuOpen((s) => !s)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
+
+      <ul
+        className={`${styles.navLinks} ${menuOpen ? styles.mobileOpen : ""}`}
+        onClick={() => setMenuOpen(false)}
+      >
         <li>
           <NavLink
             to="/home"
@@ -49,14 +77,6 @@ const CustomerNavbar = () => {
         </li>
         <li>
           <NavLink
-            to="/payment"
-            className={({ isActive }) => (isActive ? styles.active : "")}
-          >
-            Payment
-          </NavLink>
-        </li>
-        <li>
-          <NavLink
             to="/contact"
             className={({ isActive }) => (isActive ? styles.active : "")}
           >
@@ -64,12 +84,9 @@ const CustomerNavbar = () => {
           </NavLink>
         </li>
         <li>
-          <NavLink
-            to="/"
-            className={({ isActive }) => (isActive ? styles.active : "")}
-          >
+          <button onClick={handleLogout} className={styles.logoutBtn}>
             Logout
-          </NavLink>
+          </button>
         </li>
       </ul>
     </nav>
