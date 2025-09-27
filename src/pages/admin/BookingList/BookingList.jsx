@@ -1,4 +1,3 @@
-// src/pages/admin/BookingList.jsx
 import React, { useEffect, useState } from "react";
 import api from "../../../api/setupaxios";
 import styles from "./bookinglist.module.css";
@@ -11,6 +10,7 @@ const BookingList = () => {
   const fetchBookings = async () => {
     try {
       setLoading(true);
+      setError("");
       const res = await api.get("/api/admin/bookings");
       // Defensive: ensure we always store an array
       setBookings(Array.isArray(res.data) ? res.data : []);
@@ -21,6 +21,7 @@ const BookingList = () => {
         err?.response?.data ?? err
       );
       setError("Failed to load bookings.");
+      setBookings([]);
     } finally {
       setLoading(false);
     }
@@ -96,6 +97,7 @@ const BookingList = () => {
 
   useEffect(() => {
     fetchBookings();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (loading) return <p className={styles.loading}>Loading bookings...</p>;
@@ -130,12 +132,25 @@ const BookingList = () => {
           </thead>
           <tbody>
             {safeBookings.map((booking) => {
-              const bookedOn =
-                booking && booking.created_at
-                  ? new Date(booking.created_at).toLocaleDateString()
-                  : "-";
+              // be defensive about date fields (created_at or createdAt)
+              const bookedOnRaw =
+                booking &&
+                (booking.created_at ?? booking.createdAt ?? booking.date);
+              const bookedOn = bookedOnRaw
+                ? new Date(bookedOnRaw).toLocaleDateString()
+                : "-";
+
               const statusValue =
                 booking && booking.status ? booking.status : "pending";
+
+              // show tour name fallback if missing
+              const tourName =
+                booking?.tour_name ??
+                booking?.tourName ??
+                booking?.tour ??
+                booking?.TourName ??
+                "Tour Deleted";
+
               return (
                 <tr
                   key={booking.id}
@@ -146,7 +161,7 @@ const BookingList = () => {
                   }
                 >
                   <td>{booking.id}</td>
-                  <td>{booking.tour_name}</td>
+                  <td>{tourName}</td>
                   <td>{booking.full_name}</td>
                   <td>{booking.email}</td>
                   <td>{booking.number_of_people}</td>

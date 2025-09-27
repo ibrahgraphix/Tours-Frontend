@@ -1,4 +1,3 @@
-// src/pages/admin/PaymentStatus.jsx
 import React, { useEffect, useState } from "react";
 import api from "../../../api/setupaxios";
 import * as XLSX from "xlsx";
@@ -25,7 +24,14 @@ const PaymentStatus = () => {
     const booking_id = getBookingIdFrom(p) || 0;
     const ID = p.id ?? p.ID ?? p.payment_id ?? 0;
     const customer_name = p.customer_name ?? p.customerName ?? "";
-    const tour_name = p.tour_name ?? p.tourName ?? "";
+    // fallback: ensure we display a friendly string when the tour was deleted
+    const rawTourName =
+      p.tour_name ?? p.tourName ?? p.tour ?? p.TourName ?? p.tourname ?? "";
+    const tour_name =
+      rawTourName && String(rawTourName).trim() !== ""
+        ? rawTourName
+        : "Tour Deleted";
+
     const amountVal = p.amount ?? p.Amount ?? 0;
     const amount = amountVal === 0 ? 0 : amountVal;
     const method = p.method ?? p.Method ?? "";
@@ -72,12 +78,7 @@ const PaymentStatus = () => {
   const handleSave = async (row) => {
     try {
       const booking_id =
-        row.booking_id ??
-        row.bookingId ??
-        row.BookingID ??
-        row.BookingId ??
-        row.booking ??
-        0;
+        row.booking_id ?? row.bookingId ?? row.BookingID ?? row.BookingId ?? 0;
       if (!booking_id || booking_id <= 0) {
         alert("Invalid booking id. Can't save payment.");
         return;
