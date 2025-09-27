@@ -7,7 +7,7 @@ const CustomerNavbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    // close mobile menu on navigation (simple approach)
+    // close mobile menu on navigation
     const closeOnRouteChange = () => setMenuOpen(false);
     window.addEventListener("popstate", closeOnRouteChange);
     return () => window.removeEventListener("popstate", closeOnRouteChange);
@@ -17,7 +17,6 @@ const CustomerNavbar = () => {
     e.preventDefault();
     localStorage.removeItem("user");
     localStorage.removeItem("access_token");
-    // navigate to explicit login route
     navigate("/login");
   };
 
@@ -26,7 +25,7 @@ const CustomerNavbar = () => {
       <div className={styles.brandWrap}>
         <div className={styles.logo}>TourConnect</div>
 
-        {/* mobile hamburger */}
+        {/* Mobile Hamburger Menu */}
         <button
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
