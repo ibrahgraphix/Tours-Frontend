@@ -1,6 +1,8 @@
 :root {
   --sidebar-width: 240px;
 }
+
+/* Base sidebar: fixed below header */
 .sidebar {
   position: fixed;
   top: 64px;
@@ -12,14 +14,23 @@
   display: flex;
   flex-direction: column;
   padding: 56px 8px 12px 8px;
-  transition: width 0.25s ease;
+  transition: width 0.25s ease, transform 0.25s ease;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
   overflow: hidden;
+  z-index: 1050;
 }
+
+/* When "closed" on desktop, show small collapsed rail */
 .closed {
   width: 65px;
 }
 
+/* Desktop open state */
+.open {
+  width: var(--sidebar-width, 240px);
+}
+
+/* Toggle button */
 .toggleButton {
   position: absolute;
   top: 12px;
@@ -85,7 +96,7 @@
   color: var(--color-primary);
 }
 
-/* Logout button */
+/* Logout button style for layout */
 .logoutButton {
   margin-top: auto;
   background: transparent;
@@ -109,4 +120,52 @@
 .closed .logoutButton {
   /* hide text labels in collapsed state */
   display: none;
+}
+
+/* -----------------------
+   MOBILE / NARROW SCREENS
+   -----------------------
+   On small screens the sidebar becomes an overlay (slides in/out).
+   When closed it is off-screen (so the toggle in the header is used).
+*/
+@media (max-width: 880px) {
+  .sidebar {
+    width: var(--sidebar-width, 240px);
+    transform: translateX(-100%); /* hide by default (off-screen) */
+    padding: 20px 12px 12px 12px;
+    height: calc(100vh - 64px);
+    left: 0;
+    top: 64px;
+    box-shadow: 0 14px 40px rgba(9, 30, 20, 0.16);
+  }
+
+  /* open overlay */
+  .open {
+    transform: translateX(0);
+  }
+
+  /* collapsed class on mobile: keep hidden */
+  .closed {
+    transform: translateX(-100%);
+    width: var(--sidebar-width);
+  }
+
+  .toggleButton {
+    display: none; /* hide internal toggle on mobile (header toggle is used) */
+  }
+
+  /* nav layout adjustments for overlay */
+  .nav {
+    gap: 8px;
+  }
+
+  .nav a {
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 8px;
+  }
+
+  .logoutButton {
+    padding: 12px;
+  }
 }

@@ -1,4 +1,3 @@
-/* adminheader.module.css */
 .header {
   position: fixed;
   top: 0;
@@ -61,4 +60,31 @@
 .role {
   font-size: 0.8rem;
   color: var(--color-muted);
+}
+
+/* Mobile: compact header and show mobile toggle on right */
+.mobileToggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  margin-right: 12px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* On small screens, hide profile text and show hamburger toggle */
+@media (max-width: 880px) {
+  .profileInfo {
+    display: none; /* keep avatar, drop text to save space */
+  }
+
+  .mobileToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
 }

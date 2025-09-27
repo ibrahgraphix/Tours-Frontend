@@ -30,7 +30,7 @@ const ALL_TOURS = [
   },
   {
     id: 202,
-    name: "Kilimanjaro Base Camp Walk",
+    name: "Kilimanjaro Hike",
     desc: "A gentle multi-day trek around Kilimanjaro’s lower slopes with dramatic vistas and changing vegetation zones. Learn about mountain culture and enjoy crisp, panoramic views without technical climbing requirements.",
     category: "Adventure",
     image: kilimanjaroImage,
@@ -65,7 +65,7 @@ const ALL_TOURS = [
   },
   {
     id: 207,
-    name: "Stone Town Cultural Walk",
+    name: "Stone Town Walk",
     desc: "Explore narrow lanes, historic houses and lively markets while learning about Stone Town’s layered past. Finish at a local café with coffee or spiced tea.",
     category: "Culture",
     image: stoneImage,
@@ -93,7 +93,7 @@ const ALL_TOURS = [
   },
   {
     id: 211,
-    name: "Village Homestay Experience",
+    name: "Village Homestay",
     desc: "An authentic overnight with a local family: shared meals, crafts and storytelling. Direct cultural exchange that supports local hosts and provides real insight into daily life.",
     category: "Culture",
     image: villageImage,

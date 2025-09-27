@@ -16,7 +16,6 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      // Call the API under /api/login explicitly (api has baseURL)
       const res = await api.post("/api/login", { email, password });
 
       const body = res?.data ?? {};
@@ -33,7 +32,6 @@ const Login = () => {
         throw new Error("Invalid login response");
       }
 
-      // store user and access token (refresh token is HttpOnly cookie handled by server)
       localStorage.setItem("user", JSON.stringify(userObj));
       if (accessToken) {
         localStorage.setItem("access_token", accessToken);
@@ -41,10 +39,8 @@ const Login = () => {
         localStorage.removeItem("access_token");
       }
 
-      // update axios defaults to include Authorization + X-User-Email
       refreshAxiosAuth();
 
-      // Redirect based on role / flag
       if (userObj.is_superadmin) {
         navigate("/admin/admin-users");
       } else if (userObj.role === "admin") {
@@ -71,8 +67,18 @@ const Login = () => {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
+        {/* Title on the left */}
         <h1>Login</h1>
+        {/* Home button on the right */}
+        <button
+          type="button"
+          className={styles.homeBtn}
+          onClick={() => navigate("/")}
+        >
+          Home
+        </button>
       </header>
+
       <div className={styles.container}>
         <div className={styles.logo}></div>
         <form onSubmit={handleSubmit} className={styles.form}>
@@ -122,6 +128,7 @@ const Login = () => {
           </button>
         </form>
       </div>
+
       <footer className={styles.footer}>
         <p>© Tours Connect. All rights reserved.</p>
       </footer>

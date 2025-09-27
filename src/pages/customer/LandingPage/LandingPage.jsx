@@ -155,7 +155,7 @@ export default function LandingPage() {
         <h2 className={styles.sectionTitle}>What Travelers Say</h2>
         <div className={styles.testimonials}>
           <blockquote className={styles.testimonial}>
-            "Amazing experience — the guides were brilliant and the wildlife was
+            "Amazing experience. The guides were brilliant and the wildlife was
             unreal."
             <cite></cite>
           </blockquote>

@@ -5,7 +5,7 @@ import AdminSidebar from "../components/AdminSidebar/AdminSidebar";
 
 /**
  * Layout notes:
- * - margin-left is driven by CSS variable --sidebar-current-left which the sidebar updates.
+ * - margin-left is driven by CSS variable --sidebar-current-left updated by the sidebar.
  * - main centers its inner content horizontally using a max-width wrapper, so pages appear centered
  *   when the sidebar is collapsed (variable = 0).
  */
@@ -35,8 +35,7 @@ const AdminLayout = () => {
             alignItems: "flex-start", // keep vertical flow natural (not vertically centered)
           }}
         >
-          {/* Inner wrapper keeps the page layout stable and centered.
-              Change maxWidth if you want wider/narrower pages. */}
+          {/* Inner wrapper keeps the page layout stable and centered. */}
           <div style={{ width: "100%", maxWidth: 1200 }}>
             <Outlet />
           </div>

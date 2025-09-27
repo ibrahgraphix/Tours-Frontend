@@ -24,18 +24,14 @@ const safeParseUser = () => {
 };
 
 const AdminSidebar = () => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(() => {
+    // default open on desktop, closed on small screens
+    if (typeof window !== "undefined") {
+      return window.innerWidth > 880;
+    }
+    return true;
+  });
   const [currentUser, setCurrentUser] = useState(() => safeParseUser());
-
-  // keep CSS variable in sync so the layout can read it
-  useEffect(() => {
-    // set initial variable on mount
-    document.documentElement.style.setProperty(
-      "--sidebar-current-left",
-      isOpen ? "240px" : "0px"
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   useEffect(() => {
     const onStorage = (e) => {
@@ -47,6 +43,37 @@ const AdminSidebar = () => {
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
+  // keep global CSS variable in sync whenever isOpen changes
+  useEffect(() => {
+    const applyVar = () => {
+      // On mobile we do NOT push main content; keep margin 0
+      const isDesktop =
+        typeof window !== "undefined" && window.innerWidth > 880;
+      const left = isOpen && isDesktop ? "240px" : "0px";
+      document.documentElement.style.setProperty(
+        "--sidebar-current-left",
+        left
+      );
+    };
+
+    // apply on mount and whenever isOpen changes
+    applyVar();
+
+    // also update when window resizes (so responsive behavior remains correct)
+    const onResize = () => applyVar();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [isOpen]);
+
+  // allow header to toggle sidebar by listening for a global event
+  useEffect(() => {
+    const handler = () => {
+      setIsOpen((prev) => !prev);
+    };
+    window.addEventListener("admin-sidebar-toggle", handler);
+    return () => window.removeEventListener("admin-sidebar-toggle", handler);
+  }, []);
+
   const handleLogout = () => {
     localStorage.removeItem("user");
     localStorage.removeItem("token");
@@ -55,16 +82,9 @@ const AdminSidebar = () => {
 
   const isSuperAdmin = Boolean(currentUser?.is_superadmin);
 
+  // Toggle with logic that respects mobile vs desktop
   const toggleSidebar = () => {
-    const newOpen = !isOpen;
-    setIsOpen(newOpen);
-
-    // Update the global CSS variable so AdminLayout can react without prop drilling
-    // When collapsed we set margin target to 0 so main becomes full width and can center content.
-    document.documentElement.style.setProperty(
-      "--sidebar-current-left",
-      newOpen ? "240px" : "0px"
-    );
+    setIsOpen((prev) => !prev);
   };
 
   return (
@@ -72,7 +92,7 @@ const AdminSidebar = () => {
       className={`${styles.sidebar} ${isOpen ? styles.open : styles.closed}`}
       aria-label="Admin sidebar"
     >
-      {/* Toggle button */}
+      {/* Toggle button inside sidebar (desktop visible); on mobile header toggle is used */}
       <button
         className={styles.toggleButton}
         onClick={toggleSidebar}
