@@ -264,8 +264,8 @@ export default function Tours() {
               <h3>Contact & Support</h3>
               <p>
                 Email:{" "}
-                <a href="mailto:info@tanzaniatours.example">
-                  ishelukindo4@gmail.com
+                <a href="mailto:info@tanzaniaappssolutions@gmail.com">
+                  tanzaniaappssolutions@gmail.com
                 </a>
                 <br />
                 Phone: +255 626 178 632
