@@ -247,7 +247,7 @@ const SignUp = () => {
                   className={styles.input}
                   required={!creatingCompany}
                 >
-                  <option value="">-- Select your company --</option>
+                  <option value="">Select your company</option>
                   {companies.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name}
