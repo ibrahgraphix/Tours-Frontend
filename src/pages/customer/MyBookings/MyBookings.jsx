@@ -133,43 +133,53 @@ const MyBookings = () => {
                 </tr>
               </thead>
               <tbody>
-                {bookings.map((bk) => (
-                  <tr key={bk.id}>
-                    <td>{bk.tour_name}</td>
-                    <td>
-                      {bk.tour_date
-                        ? new Date(bk.tour_date).toLocaleDateString() +
-                          " " +
-                          new Date(bk.tour_date).toLocaleTimeString([], {
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })
-                        : "N/A"}
-                    </td>
-                    <td>{bk.number_of_people}</td>
-                    <td
-                      className={
-                        bk.status === "paid"
-                          ? styles.paid
-                          : bk.status === "cancelled"
-                          ? styles.cancelled
-                          : styles.unpaid
-                      }
-                    >
-                      {bk.status}
-                    </td>
-                    <td>
-                      {bk.status !== "cancelled" && (
-                        <button
-                          className={styles.cancelButton}
-                          onClick={() => cancelBooking(bk.id)}
-                        >
-                          Cancel
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+                {bookings.map((bk) => {
+                  const isPaidOrCompleted =
+                    bk.status === "paid" || bk.status === "completed";
+                  return (
+                    <tr key={bk.id}>
+                      <td>{bk.tour_name}</td>
+                      <td>
+                        {bk.tour_date
+                          ? new Date(bk.tour_date).toLocaleDateString() +
+                            " " +
+                            new Date(bk.tour_date).toLocaleTimeString([], {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })
+                          : "N/A"}
+                      </td>
+                      <td>{bk.number_of_people}</td>
+                      <td
+                        className={
+                          bk.status === "paid"
+                            ? styles.paid
+                            : bk.status === "cancelled"
+                            ? styles.cancelled
+                            : styles.unpaid
+                        }
+                      >
+                        {bk.status}
+                      </td>
+                      <td>
+                        {bk.status === "cancelled" ? null : (
+                          <button
+                            className={styles.cancelButton}
+                            onClick={() => cancelBooking(bk.id)}
+                            disabled={isPaidOrCompleted}
+                            title={
+                              isPaidOrCompleted
+                                ? "Cannot cancel a paid or completed booking"
+                                : "Cancel booking"
+                            }
+                          >
+                            Cancel
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           )}
