@@ -111,8 +111,8 @@ const SignUp = () => {
 
       const statusOK = res?.status === 201 || res?.data?.success === true;
       if (statusOK) {
-        alert("Account created. A verification code was sent to your email.");
-        navigate("/verify", { state: { email } });
+        alert("Account created. You can now log in.");
+        navigate("/login");
         return;
       }
 

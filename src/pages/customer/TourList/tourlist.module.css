@@ -65,6 +65,7 @@
   flex-direction: column;
   gap: 0.6rem;
   flex: 1;
+  min-height: 260px; /* NEW — keeps height consistent and aligns buttons */
 }
 
 /* title */
@@ -82,7 +83,7 @@
   margin: 0.25rem 0;
   line-height: 1.35;
   display: -webkit-box;
-  -webkit-line-clamp: 3; /* show 3 lines on small screens */
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -116,7 +117,7 @@
 
 /* Book button */
 .bookBtn {
-  margin-top: 0.6rem;
+  margin-top: auto; /* NEW: Pushes button to bottom */
   background: var(--color-primary, #27ae60);
   color: white;
   border: none;
@@ -126,7 +127,7 @@
   font-weight: 700;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   box-shadow: 0 6px 18px rgba(0, 155, 77, 0.12);
-  align-self: stretch; /* fill available width */
+  align-self: stretch;
 }
 
 .bookBtn:hover,
@@ -135,6 +136,7 @@
   background: #007a42;
   box-shadow: 0 10px 26px rgba(0, 155, 77, 0.14);
 }
+
 .bookBtn:focus {
   outline: 3px solid rgba(38, 166, 91, 0.18);
   outline-offset: 2px;
@@ -172,7 +174,7 @@
   }
 }
 
-/* Small / phone screens: single column, larger image, full-width button */
+/* Small / phone screens */
 @media (max-width: 600px) {
   .tourList {
     grid-template-columns: 1fr;
@@ -189,6 +191,7 @@
 
   .info {
     padding: 12px;
+    min-height: auto; /* auto on small screens */
   }
 
   .description {

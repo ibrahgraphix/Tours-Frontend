@@ -113,7 +113,23 @@ const TourList = () => {
                 )}
                 <div className={styles.info}>
                   <h2 className={styles.title}>{tour.name}</h2>
-                  <p className={styles.description}>{tour.description}</p>
+
+                  {/* Inline style overrides CSS truncation and preserves newlines.
+                      - whiteSpace: "pre-wrap" preserves line breaks and wraps long text
+                      - overflow: "visible" ensures content isn't clipped
+                      - textOverflow: "unset" prevents ellipsis from being applied
+                  */}
+                  <p
+                    className={styles.description}
+                    style={{
+                      whiteSpace: "pre-wrap",
+                      overflow: "visible",
+                      textOverflow: "unset",
+                      display: "block",
+                    }}
+                  >
+                    {tour.description}
+                  </p>
 
                   <div className={styles.meta}>
                     <p className={styles.date}>

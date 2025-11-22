@@ -47,6 +47,8 @@ const MyBookings = () => {
       } catch (e) {}
     } catch (err) {
       console.error("fetchBookings error:", err);
+      // keep bookings empty but do not show the error message when there are no bookings.
+      // we still store the message so it can be shown if/when bookings are present.
       setErrorMessage("Failed to load bookings.");
       setBookings([]);
     }
@@ -112,7 +114,10 @@ const MyBookings = () => {
         <div className={styles.container}>
           <h2>My Bookings</h2>
 
-          {errorMessage && <p className={styles.error}>{errorMessage}</p>}
+          {/* Only show the error message when there are bookings (so user doesn't see both messages). */}
+          {errorMessage && bookings.length > 0 && (
+            <p className={styles.error}>{errorMessage}</p>
+          )}
 
           {bookings.length === 0 ? (
             <p className={styles.empty}>You have no bookings yet.</p>

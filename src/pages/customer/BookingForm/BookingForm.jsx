@@ -7,31 +7,63 @@ import api from "../../../api/setupaxios";
 const BookingForm = ({ onBookingSuccess }) => {
   const selectedTour = JSON.parse(localStorage.getItem("selectedTour") || "{}");
 
+  // helper to read logged user and normalize fields
+  const getStoredUser = () => {
+    try {
+      const u = JSON.parse(localStorage.getItem("user") || "null");
+      if (!u) return null;
+      const email = u.email || u.email_address || u.emailAddress || "";
+      const fullName =
+        u.full_name ||
+        u.fullName ||
+        `${u.first_name || u.firstName || ""} ${
+          u.last_name || u.lastName || ""
+        }`.trim();
+      return { email, fullName };
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const storedUser = getStoredUser();
+  const userPresent = !!(
+    storedUser &&
+    (storedUser.email || storedUser.fullName)
+  );
+
   const [formData, setFormData] = useState({
     tour_id: selectedTour.id || 0,
     company_id: selectedTour.company_id || 0,
-    full_name: "",
-    email: "",
+    full_name: storedUser?.fullName || "",
+    email: storedUser?.email || "",
     number_of_people: 1,
   });
 
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
+  // keep formData in sync when selected tour id/company change (use primitives to avoid infinite loops)
   useEffect(() => {
-    const loggedUser = {
-      full_name: "",
-      email: "",
-    };
+    const stored = getStoredUser();
     setFormData((prev) => ({
       ...prev,
-      full_name: loggedUser.full_name,
-      email: loggedUser.email,
+      tour_id: selectedTour.id || prev.tour_id,
+      company_id: selectedTour.company_id || prev.company_id,
+      full_name: stored?.fullName ?? prev.full_name,
+      email: stored?.email ?? prev.email,
     }));
-  }, []);
+    // run when actual tour id or company id changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedTour.id, selectedTour.company_id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    // If full_name/email are coming from a logged-in user, keep them read-only.
+    if (userPresent && (name === "full_name" || name === "email")) {
+      return;
+    }
+
     setFormData((prev) => ({
       ...prev,
       [name]:
@@ -56,12 +88,13 @@ const BookingForm = ({ onBookingSuccess }) => {
       );
       setErrorMessage("");
 
-      // Reset visible fields but keep tour/company for quick rebook
+      // Reset visible fields but keep tour/company and logged user for quick rebook
+      const stored = getStoredUser();
       setFormData({
         tour_id: selectedTour.id || 0,
         company_id: selectedTour.company_id || 0,
-        full_name: "",
-        email: "",
+        full_name: stored?.fullName || "",
+        email: stored?.email || "",
         number_of_people: 1,
       });
 
@@ -132,6 +165,8 @@ const BookingForm = ({ onBookingSuccess }) => {
                 value={formData.full_name}
                 onChange={handleChange}
                 required
+                readOnly={userPresent}
+                placeholder={userPresent ? "" : "Enter your full name"}
               />
             </label>
 
@@ -143,6 +178,8 @@ const BookingForm = ({ onBookingSuccess }) => {
                 value={formData.email}
                 onChange={handleChange}
                 required
+                readOnly={userPresent}
+                placeholder={userPresent ? "" : "you@example.com"}
               />
             </label>
 
