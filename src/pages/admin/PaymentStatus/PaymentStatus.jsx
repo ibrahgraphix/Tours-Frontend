@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import api from "../../../api/setupaxios";
 import * as XLSX from "xlsx";
 import styles from "./paymentstatus.module.css";
 
 const PaymentStatus = () => {
   const [payments, setPayments] = useState([]);
+  const hiddenBookingsRef = useRef([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
@@ -53,13 +54,35 @@ const PaymentStatus = () => {
     };
   };
 
+  const saveHidden = (h) => {
+    localStorage.setItem("hiddenBookingIds", JSON.stringify(h));
+  };
+
+  const loadHidden = () => {
+    try {
+      const saved = localStorage.getItem("hiddenBookingIds");
+      if (saved) {
+        hiddenBookingsRef.current = JSON.parse(saved);
+      }
+    } catch (e) {
+      console.error("Error loading hidden bookings:", e);
+      hiddenBookingsRef.current = [];
+    }
+  };
+
   const fetchPayments = async () => {
     try {
       setLoading(true);
       setError("");
       const res = await api.get("/api/payments");
       const arr = Array.isArray(res.data) ? res.data : [];
-      setPayments(arr.map((p) => normalize(p)));
+      const normalized = arr.map((p) => normalize(p));
+      // Filter out hidden bookings using ref
+      const filtered = normalized.filter(
+        (p) => !hiddenBookingsRef.current.includes(p.booking_id)
+      );
+      setPayments(filtered);
+      return filtered;
     } catch (err) {
       console.error(
         "fetchPayments error:",
@@ -70,6 +93,7 @@ const PaymentStatus = () => {
         setError("Unauthorized — please login as admin.");
       else setError("Failed to load payments.");
       setPayments([]);
+      return [];
     } finally {
       setLoading(false);
     }
@@ -117,48 +141,46 @@ const PaymentStatus = () => {
   const handleDelete = async (id, booking_id) => {
     if (!window.confirm("Delete this payment row?")) return;
 
-    if (!id || id <= 0) {
-      setPayments((prev) => prev.filter((p) => p.booking_id !== booking_id));
-      alert("Row removed (local only).");
-      return;
-    }
+    const beforePayments = [...payments];
 
-    const before = payments;
+    // Optimistic removal
+    setPayments((prev) => prev.filter((p) => p.booking_id !== booking_id));
+
+    let success = true;
     try {
-      setPayments((prev) =>
-        prev.map((p) =>
-          p.ID === id
-            ? {
-                ...p,
-                ID: 0,
-                amount: "",
-                method: "",
-                status: "unpaid",
-                verified: false,
-              }
-            : p
-        )
-      );
+      if (id && id > 0) {
+        await api.delete(`/api/payments/${id}`);
+      }
 
-      const res = await api.delete(`/api/payments/${id}`);
-      await fetchPayments();
-      alert(res?.data?.message ?? "Payment deleted");
+      // Add to hidden bookings ref (immediate)
+      hiddenBookingsRef.current = [...hiddenBookingsRef.current, booking_id];
+      saveHidden(hiddenBookingsRef.current);
+
+      alert(
+        id > 0 ? "Payment deleted successfully" : "Row removed (local only)"
+      );
     } catch (err) {
       console.error(
         "delete error:",
         err?.response?.status,
         err?.response?.data ?? err
       );
-      try {
-        await fetchPayments();
-      } catch {
-        setPayments(before);
+      success = false;
+      if (err?.response?.status === 404 && id > 0) {
+        // Still success for 404
+        hiddenBookingsRef.current = [...hiddenBookingsRef.current, booking_id];
+        saveHidden(hiddenBookingsRef.current);
+        alert("Payment already deleted on server");
+      } else {
+        // Revert on other errors
+        setPayments(beforePayments);
+        alert(err?.response?.data?.message ?? "Failed to delete payment.");
       }
+    }
 
-      const serverMsg = err?.response?.data?.message;
-      if (err?.response?.status === 404)
-        alert(serverMsg ?? "Payment not found.");
-      else alert(serverMsg ?? "Failed to delete payment.");
+    if (success) {
+      // Refresh the list (filtered)
+      await fetchPayments();
     }
   };
 
@@ -207,6 +229,7 @@ const PaymentStatus = () => {
   });
 
   useEffect(() => {
+    loadHidden();
     fetchPayments();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
