@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./login.module.css";
-import api from "../../API/setupaxios"; // NOTE: match folder casing to the file system
+import api from "../../api/setupaxios"; // NOTE: match folder casing to the file system
 import { SIGNUP_ERROR_MESSAGES } from "../../constants/messeges";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
