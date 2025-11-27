@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./login.module.css";
-import api from "../../api/setupaxios";
+import api from "../../API/setupaxios"; // NOTE: match folder casing to the file system
 import { SIGNUP_ERROR_MESSAGES } from "../../constants/messeges";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
@@ -30,7 +30,6 @@ const SignUp = () => {
   useEffect(() => {
     try {
       if (api && api.defaults && api.defaults.baseURL) {
-        // only log in dev or when debugging - helpful for your friend
         console.info(
           "[SignupPage] api.defaults.baseURL:",
           api.defaults.baseURL
@@ -83,6 +82,7 @@ const SignUp = () => {
     }
   }, [selectedCompanyId]);
 
+  // Cleaned and debug-friendly submit handler
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -111,8 +111,8 @@ const SignUp = () => {
         }
       }
 
-      // Build payload expected by backend
-      const payload = {
+      // Build raw payload then remove null/empty keys (many servers reject null)
+      const rawPayload = {
         first_name: firstName,
         last_name: lastName,
         email,
@@ -122,7 +122,26 @@ const SignUp = () => {
         company_name: companyNameToSend,
       };
 
+      const payload = Object.entries(rawPayload).reduce((acc, [k, v]) => {
+        // Keep 0 and false, but drop null, undefined, and empty string
+        if (v === 0 || v === false) {
+          acc[k] = v;
+        } else if (v !== null && v !== undefined && String(v).trim() !== "") {
+          acc[k] = v;
+        }
+        return acc;
+      }, {});
+
+      console.info(
+        "[Signup] Sending payload:",
+        payload,
+        "to",
+        api?.defaults?.baseURL + "/api/signup"
+      );
+
       const res = await api.post("/api/signup", payload);
+
+      console.info("[Signup] Response:", res?.status, res?.data);
 
       const statusOK = res?.status === 201 || res?.data?.success === true;
       if (statusOK) {
@@ -134,24 +153,43 @@ const SignUp = () => {
       const message = res?.data?.message || "Signup failed. Please try again.";
       alert(message);
     } catch (error) {
-      console.error("Signup error:", error);
+      console.error("Signup error full:", error);
 
-      // If API returned 404 for the signup route, show a more helpful message
-      if (error?.response?.status === 404) {
-        const base = api?.defaults?.baseURL || "(unknown)";
-        alert(
-          `Signup route not found (404). The frontend is calling: ${base}/api/signup\n` +
-            "Make sure the backend is deployed at that URL and the signup route path matches."
-        );
-        setLoading(false);
-        return;
+      if (error?.response) {
+        console.error("[Signup] response.status:", error.response.status);
+        console.error("[Signup] response.data:", error.response.data);
+
+        // Present server-provided message if available
+        const serverMsg =
+          (error.response.data &&
+            (error.response.data.message ||
+              JSON.stringify(error.response.data))) ||
+          `Status ${error.response.status}`;
+
+        // If 404, hint about the base URL and route
+        if (error.response.status === 404) {
+          const base = api?.defaults?.baseURL || "(unknown)";
+          alert(
+            `Signup route not found (404). The frontend is calling: ${base}/api/signup\n` +
+              "Make sure the backend exposes /api/signup or update the frontend route."
+          );
+          setLoading(false);
+          return;
+        }
+
+        // If 400, show server validation details
+        if (error.response.status === 400) {
+          alert("Server validation error: " + serverMsg);
+          setLoading(false);
+          return;
+        }
+
+        // Generic server error message
+        alert("Server rejected request: " + serverMsg);
+      } else {
+        // network / CORS / timeout
+        alert("Network error: " + (error?.message || "Unknown error"));
       }
-
-      const errorMsg =
-        error?.code && SIGNUP_ERROR_MESSAGES[error.code]
-          ? SIGNUP_ERROR_MESSAGES[error.code]
-          : error?.message || SIGNUP_ERROR_MESSAGES.DEFAULT;
-      alert(errorMsg);
     } finally {
       setLoading(false);
     }

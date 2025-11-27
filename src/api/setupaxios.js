@@ -32,8 +32,7 @@ if (
 
 const api = axios.create({
   baseURL,
-  withCredentials: true,
-  // you can add a timeout if you like
+  withCredentials: true, // keep true if your backend relies on cookies; set to false for stateless testing
   // timeout: 15000,
 });
 
@@ -77,6 +76,7 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
+    // Only handle 401 token-refresh here; pass other errors through
     if (!error.response || error.response.status !== 401) {
       return Promise.reject(error);
     }
