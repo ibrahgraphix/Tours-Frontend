@@ -1,21 +1,18 @@
 // src/API/setupaxios.js
 import axios from "axios";
 
-/**
- * Base URL selection logic:
- * - If VITE_API_URL is set (recommended), use it.
- * - Otherwise, if running on localhost, use http://localhost:3000 (your local Go backend).
- * - Otherwise, fallback to the deployed Leapcell backend URL.
- *
- * This prevents the frontend from accidentally calling :5173 (vite) for API requests.
- */
 const envUrl = import.meta.env.VITE_API_URL;
 
-const defaultLocal = "http://localhost:3000";
+// Use your local backend port (common Go port). Change if your local backend uses a different port.
+const defaultLocal = "http://localhost:8000";
+
+// Default production backend on Leapcell (replace with your exact Leapcell URL if different)
 const defaultProd =
   "https://ours-ackend-ibrahgraphix6103-m769l8sr.leapcell.dev";
 
 let baseURL = envUrl || defaultProd;
+
+// If running locally in development (served from localhost), point API at local backend.
 if (!envUrl && typeof window !== "undefined") {
   const host = window.location.hostname;
   if (host === "localhost" || host === "127.0.0.1") {
@@ -23,14 +20,21 @@ if (!envUrl && typeof window !== "undefined") {
   }
 }
 
-// Helpful debug output (remove or comment out in production if you want)
-if (typeof window !== "undefined" && window.console && window.console.info) {
+// Helpful debug output (only show in development)
+if (
+  typeof window !== "undefined" &&
+  window.console &&
+  window.console.info &&
+  (import.meta.env.MODE === "development" || import.meta.env.DEV)
+) {
   console.info("[setupaxios] API baseURL:", baseURL);
 }
 
 const api = axios.create({
   baseURL,
   withCredentials: true,
+  // you can add a timeout if you like
+  // timeout: 15000,
 });
 
 export function refreshAxiosAuth() {

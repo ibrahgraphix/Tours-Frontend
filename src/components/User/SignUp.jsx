@@ -26,6 +26,21 @@ const SignUp = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
+  // DEBUG: show which API base is being used (useful for your friend)
+  useEffect(() => {
+    try {
+      if (api && api.defaults && api.defaults.baseURL) {
+        // only log in dev or when debugging - helpful for your friend
+        console.info(
+          "[SignupPage] api.defaults.baseURL:",
+          api.defaults.baseURL
+        );
+      }
+    } catch (e) {
+      // ignore
+    }
+  }, []);
+
   // fetch companies on mount
   useEffect(() => {
     let mounted = true;
@@ -120,6 +135,18 @@ const SignUp = () => {
       alert(message);
     } catch (error) {
       console.error("Signup error:", error);
+
+      // If API returned 404 for the signup route, show a more helpful message
+      if (error?.response?.status === 404) {
+        const base = api?.defaults?.baseURL || "(unknown)";
+        alert(
+          `Signup route not found (404). The frontend is calling: ${base}/api/signup\n` +
+            "Make sure the backend is deployed at that URL and the signup route path matches."
+        );
+        setLoading(false);
+        return;
+      }
+
       const errorMsg =
         error?.code && SIGNUP_ERROR_MESSAGES[error.code]
           ? SIGNUP_ERROR_MESSAGES[error.code]
